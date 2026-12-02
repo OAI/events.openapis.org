@@ -432,10 +432,6 @@
 
 - _No events yet._
 
-**Reuven Harrison** — oasdiff
-
-- [API Days Paris 2026](/events/api-days-paris-2026) — December 1 – 3, 2026
-
 **Ryan Day** — Conference of State Bank Supervisors
 
 - [API Days New York 2025](/events/api-days-new-york-2025) — May 14 – 15, 2025

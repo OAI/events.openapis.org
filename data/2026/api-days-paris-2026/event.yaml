@@ -10,16 +10,14 @@ description: >-
   Paris 2026 with the AsyncAPI Initiative, JSON Schema, and the GraphQL
   Foundation, at the Centre des Nouvelles Industries et Technologies. The
   OpenAPI talks span all three days: API standards in the age of AI, AI-ready
-  API metadata, Arazzo workflows for humans and agents, LLMs versus dedicated
-  OpenAPI tooling, testing MCP tools against OpenAPI, the MCP Description
-  Specification, agent registries, and open standards that connect APIs with
-  data.
+  API metadata, Arazzo workflows for humans and agents, testing MCP tools
+  against OpenAPI, the MCP Description Specification, agent registries, and
+  open standards that connect APIs with data.
 permalink: /events/api-days-paris-2026
 speakers:
   - erik-wilde
   - galina-tuova
   - frank-kilcommins
-  - reuven-harrison
   - pubudu-gunatilaka
   - carles-arnal
   - miguel-quintero
@@ -30,7 +28,7 @@ tags:
 metaDescription: >-
   The OpenAPI talks at the API Standards Conference at API Days Paris 2026 —
   API standards in the age of AI, Arazzo workflows for agents, AI-ready API
-  metadata, and OpenAPI tooling in the age of LLMs.
+  metadata, and testing MCP tools against OpenAPI.
 agenda:
   December 1:
     API Standards Conference:
@@ -46,10 +44,6 @@ agenda:
         time: 3:30pm–3:55pm
         speaker: frank-kilcommins
         permalink: /events/talks/api-days-paris-2026-arazzo-agent-capabilities-mcp
-      - title: 'oasdiff vs Claude: A Case Study in LLMs vs Dedicated Tools'
-        time: 5:00pm–5:25pm
-        speaker: reuven-harrison
-        permalink: /events/talks/api-days-paris-2026-oasdiff-vs-claude
   December 2:
     API Standards Conference:
       - title: 'Your Portal Has Two Kinds of Visitors Now: Arazzo Workflows for Humans and Agents'
@@ -126,36 +120,6 @@ talks:
       valid but assembled in the wrong order, with the wrong inputs, they
       produce the wrong outcomes. This is wasteful, unpredictable, and
       incurs a real cost on both sides of the interaction.
-  - slug: api-days-paris-2026-oasdiff-vs-claude
-    title: 'oasdiff vs Claude: A Case Study in LLMs vs Dedicated Tools'
-    time: 5:00pm–5:25pm
-    category: API Standards Conference
-    speakers:
-      - reuven-harrison
-    description: >-
-      Frontier models can now judge a single OpenAPI change correctly
-      almost every time. Will general LLMs replace dedicated tools? We
-      took oasdiff, an open-source OpenAPI breaking-change checker, as a
-      test case and ran the experiment. Three Claude models faced oasdiff
-      on six spec changes, five of them from real bug reports. The best
-      model was right on all five cases the checker had missed. The
-      smaller ones changed their verdict on identical input or applied the
-      wrong rule with confidence. On the 44 MB Microsoft Graph spec, far
-      beyond any context window, agents matched oasdiff's 521 affected
-      operations only by writing a one-off program for that one kind of
-      change. And when Claude fixed one of the bugs it had found, it
-      introduced a new one that only review caught. The results fit a
-      maturity model for turning intelligence into a durable capability:
-      ask the model for each answer, have it write a throwaway program,
-      have it develop or enhance a maintained tool under review where
-      every failure becomes a test, then call it only for cases the tool
-      cannot decide. Each step trades breadth for what a CI gate needs:
-      every change covered, the same answer every run, stable findings,
-      explicit policy, near-zero cost. Climbing these modes is the
-      maintainers' job, not the users'. A shared tool also pools what
-      every team learns, so one team's edge case becomes everyone's rule.
-      Better models make such tools cheaper to build: expect more of them,
-      not fewer.
   - slug: api-days-paris-2026-portal-arazzo-humans-agents
     title: 'Your Portal Has Two Kinds of Visitors Now: Arazzo Workflows for Humans and Agents'
     time: 2:00pm–2:25pm
