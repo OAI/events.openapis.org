@@ -13,14 +13,15 @@ test.describe('Smoke checks across pages', () => {
   // slug that no longer exists fails as a 500 ("missing param in
   // generateStaticParams()"), not a 404 — so a stale literal here rots into a
   // confusing failure. Talk links share the /events/ prefix, hence the filter.
+  // The homepage only lists upcoming/active events, so between events (when
+  // everything is finished) fall back to the past-events page.
   test('renders the first event linked from the homepage', async ({ page }) => {
+    const eventLinks = page.locator('a[href^="/events/"]:not([href*="/events/talks/"])');
     await page.goto('/');
-    const href = await page
-      .locator('a[href^="/events/"]:not([href*="/events/talks/"])')
-      .first()
-      .getAttribute('href');
+    if ((await eventLinks.count()) === 0) await page.goto('/past-events');
+    const href = await eventLinks.first().getAttribute('href');
 
-    expect(href, 'homepage should link to at least one event').toBeTruthy();
+    expect(href, 'homepage or past-events page should link to at least one event').toBeTruthy();
 
     await page.goto(href!);
     await expect(page).toHaveTitle(/OpenAPI/i);
@@ -33,6 +34,8 @@ test.describe('Live event phase', () => {
     await page.goto('/');
 
     const cards = page.locator('[data-phase]');
+    // Between events the homepage has no cards; the past-events page does.
+    if ((await cards.count()) === 0) await page.goto('/past-events');
     await expect(cards.first()).toBeAttached();
     await expect
       .poll(() => page.locator('[data-phase="upcoming"], [data-phase="ongoing"]').count())
@@ -43,6 +46,9 @@ test.describe('Live event phase', () => {
     await page.goto('/');
 
     const featured = page.locator('[data-phase][data-start][data-end]').first();
+    // A finished event never reads as "happening now" (an explicit
+    // `status: finished` wins), so this needs an upcoming or active event.
+    test.skip((await featured.count()) === 0, 'no upcoming or active event on the homepage');
     await expect(featured).toBeAttached();
     const start = await featured.getAttribute('data-start');
     const end = await featured.getAttribute('data-end');
